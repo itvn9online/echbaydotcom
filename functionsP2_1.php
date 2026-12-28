@@ -759,7 +759,7 @@ function WGR_booking_mail_dir()
 {
     $dir = dirname(EB_THEME_CACHE) . '/booking_mail/';
     if (!is_dir($dir)) {
-        mkdir($dir, 0755, true);
+        @mkdir($dir, 0755, true);
     }
 
     return $dir;

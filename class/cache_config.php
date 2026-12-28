@@ -53,8 +53,8 @@ if (mtv_id > 0 || !is_file($__eb_txt_only_conf)) {
 
     // Kiểm tra và tạo thư mục cache nếu chưa có
     foreach ([EB_THEME_CACHE, EB_THEME_PUBLIC_CACHE . 'noclean/'] as $v) {
-        if (!is_dir($v)) {
-            mkdir($v, 0755, true) or die('ERROR create cache directory: ' . $v);
+        if (!is_dir($v) && !@mkdir($v, 0755, true) && !is_dir($v)) {
+            die('ERROR create cache directory: ' . $v);
         }
     }
 
@@ -84,10 +84,9 @@ if (mtv_id > 0 || !is_file($__eb_txt_only_conf)) {
         //		echo $v . '<br>';
 
         //
-        if (!is_dir($v)) {
-            mkdir($v, 0777) or die('mkdir error');
-            // server window ko cần chmod
-            chmod($v, 0777) or die('chmod ERROR');
+        // nhiều request cùng tạo 1 lúc -> mkdir lỗi nhưng thư mục vẫn có thì bỏ qua
+        if (!is_dir($v) && !@mkdir($v, 0755) && !is_dir($v)) {
+            die('mkdir error: ' . $v);
         }
     }
 
