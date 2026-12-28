@@ -66,6 +66,10 @@ function ___eb_cache_display($cache_time = 60)
 {
 	$filename = ___eb_cache_getUrl();
 
+	if (WGR_is_private_page()) {
+		return $filename;
+	}
+
 	// nếu sử dụng redis cache thì trả về tham số này luôn
 	if (defined('EB_REDIS_CACHE') && EB_REDIS_CACHE == true) {
 		// echo WGR_redis_key($filename);

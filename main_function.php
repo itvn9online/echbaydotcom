@@ -340,9 +340,21 @@ function WGR_content_cat_js_cache($cat_js_file_name, $using_js_file_name)
     }
 }
 
+// trang chứa dữ liệu riêng của từng khách (thông tin đơn hàng) -> không bao giờ được cache toàn trang dù theme cấu hình thế nào
+function WGR_is_private_page()
+{
+    $uri = isset($_SERVER['REQUEST_URI']) ? (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '';
+
+    return in_array(basename(rtrim($uri, '/')), ['hoan-tat'], true);
+}
+
 //getUrl gets the queried page with query string
 function WGR_cache($f, $buffer)
 {
+    if (WGR_is_private_page()) {
+        return false;
+    }
+
     // tạo file cache tĩnh nếu chưa có
     if (defined('EB_MY_CACHE_CONFIG') && !is_file(EB_MY_CACHE_CONFIG)) {
         // lấy nội dung file config mẫu
@@ -411,7 +423,7 @@ function WGR_buffer($buffer)
 function WGR_display($f, $reset_time = 120)
 {
     // Don't cache POST requests
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET' || WGR_is_private_page()) {
         return false;
     }
 
