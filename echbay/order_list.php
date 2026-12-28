@@ -83,7 +83,15 @@ $sql_order_ip = _eb_q($sql_order_ip);
 
 
 // lấy các IP trong danh sách đen để cho vào danh sách chặn IP trong 7 ngày
-include_once EB_THEME_PLUGIN_INDEX . 'ebcache_global.php';
+// file này chạy trong scope của hàm nên không dùng được biến do ebcache_global.php khai báo (file đó đã được nạp từ trước)
+$arr_current_blacklist_ip = [];
+$inc_current_blacklist_ip = EB_THEME_CACHE . 'current_blacklist_ip.php';
+if (is_file($inc_current_blacklist_ip)) {
+    include $inc_current_blacklist_ip;
+}
+if (!is_array($arr_current_blacklist_ip)) {
+    $arr_current_blacklist_ip = [];
+}
 //print_r( $arr_current_blacklist_ip );
 
 //echo 'OrderStatus BLACK_LIST: ' . OrderStatus::BLACK_LIST . '<br>' . "\n";

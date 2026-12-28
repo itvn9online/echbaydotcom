@@ -558,8 +558,7 @@ $content_for_cache_mail = '<mail_to_admin>' . $mail_to_admin . '</mail_to_admin>
 <message>' . $message . '</message>
 <bcc_email>' . $bcc_email . '</bcc_email>';
 
-// dòng exit đầu file để nội dung không bị in ra nếu ai đó gọi trực tiếp file qua URL
-_eb_create_file(WGR_booking_mail_file($hd_id), '<?php exit(); ?>' . "\n" . $content_for_cache_mail, '', 0, 0600);
+_eb_create_file(WGR_booking_mail_file($hd_id), $content_for_cache_mail, '', 0, 0600);
 
 
 //

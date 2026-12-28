@@ -765,11 +765,10 @@ function WGR_booking_mail_dir()
     return $dir;
 }
 
-// file chứa nội dung email đơn hàng đang chờ gửi -> tên file không đoán được, đuôi .php để không bị đọc trực tiếp qua URL
+// file chứa nội dung email đơn hàng đang chờ gửi
 function WGR_booking_mail_file($hd_id)
 {
-    $hd_id = (int)$hd_id;
-    return WGR_booking_mail_dir() . $hd_id . '-' . substr(hash_hmac('sha256', 'booking_mail|' . $hd_id, wp_salt('auth')), 0, 32) . '.php';
+    return WGR_booking_mail_dir() . (int)$hd_id . '.txt';
 }
 
 /*
