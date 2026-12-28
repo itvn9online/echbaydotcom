@@ -153,8 +153,8 @@ function _eb_load_order($posts_per_page = 68, $_eb_query = array())
     }
 
     // lấy theo ID hóa đơn
-    if (isset($_eb_query['p']) && $_eb_query['p'] > 0) {
-        $strFilter .= " AND order_id = " . $_eb_query['p'];
+    if (isset($_eb_query['p']) && (int)$_eb_query['p'] > 0) {
+        $strFilter .= " AND order_id = " . (int)$_eb_query['p'];
     }
 
     // lấy theo trạng thái hóa đơn

@@ -27,12 +27,27 @@ $__cf_row['cf_description'] = $__cf_row['cf_title'];
 
 
 //
-$hd_id = _eb_getCucki('eb_cookie_order_id', 0);
+$hd_id = (int)_eb_getCucki('eb_cookie_order_id', 0);
 //echo $hd_id;
 
 //$hd_mahoadon = _eb_getCucki( 'eb_cookie_order_sku' );
 $hd_mahoadon = '';
 //echo $hd_mahoadon;
+
+// chỉ hiển thị đơn khi token trong cookie khớp với đơn -> chống xem đơn của người khác bằng cách đổi ID trong cookie
+$current_order = array();
+$hd_token = _eb_getCucki('eb_cookie_order_token');
+if ($hd_id > 0 && is_string($hd_token) && $hd_token != '') {
+	$current_order = _eb_load_order(1, array(
+		'p' => $hd_id,
+	));
+	if (empty($current_order) || !hash_equals(WGR_order_view_token($hd_id, $current_order[0]->order_sku), $hd_token)) {
+		$current_order = array();
+		$hd_id = 0;
+	}
+} else {
+	$hd_id = 0;
+}
 
 //
 $current_hd_object = '[]';
@@ -64,9 +79,7 @@ if ($hd_id > 0) {
 
 
 	//
-	$sql = _eb_load_order(1, array(
-		'p' => $hd_id,
-	));
+	$sql = $current_order;
 	//	print_r( $sql );
 
 	//

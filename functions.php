@@ -1013,7 +1013,7 @@ function EBE_add_js_compiler_in_cache(
 
     // nếu file có rồi -> nhúng luôn file
     //	$file_in_cache = ABSPATH . EB_DIR_CONTENT . '/uploads/ebcache/' . $file_name_cache;
-    $file_in_cache = EB_THEME_CACHE . 'noclean/' . $file_name_cache;
+    $file_in_cache = EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_name_cache;
     // chỉ cập nhật file khi có sự thay đổi
     //	if ( is_file( $file_in_cache ) ) {
     // cập nhật file định kỳ
@@ -1074,9 +1074,9 @@ function EBE_add_js_compiler_in_cache(
         _eb_create_file($file_in_cache, create_cache_infor_by($full_file_name) . $new_content);
 
         // chưa có file phụ -> tạo luôn file phụ
-        if (!is_file(EB_THEME_CACHE . 'noclean/' . $file_show)) {
-            if (copy($file_in_cache, EB_THEME_CACHE . 'noclean/' . $file_show)) {
-                chmod(EB_THEME_CACHE . 'noclean/' . $file_show, 0777);
+        if (!is_file(EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show)) {
+            if (copy($file_in_cache, EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show)) {
+                chmod(EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show, 0777);
             }
         }
 
@@ -1085,7 +1085,7 @@ function EBE_add_js_compiler_in_cache(
     }
 
     //
-    echo '<!-- ' . $file_name_cache . ' --><script type="text/javascript" src="' . str_replace(ABSPATH, '', EB_THEME_CACHE) . 'noclean/' . $file_show . '?v=' . web_version . '" ' . $async . '></script>' . "\n";
+    echo '<!-- ' . $file_name_cache . ' --><script type="text/javascript" src="' . str_replace(ABSPATH, '', EB_THEME_PUBLIC_CACHE) . 'noclean/' . $file_show . '?v=' . web_version . '" ' . $async . '></script>' . "\n";
 }
 
 // tách các phiên bản ra cho nhẹ người code

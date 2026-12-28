@@ -174,8 +174,8 @@ define('EB_URL_THEMES_TUONG_DOI', EB_DIR_CONTENT . '/themes/' . $arr_private_inf
 //echo 'EB_URL_THEMES_TUONG_DOI: ' . EB_URL_THEMES_TUONG_DOI . '<br>' . "\n";
 //echo basename( EB_URL_THEMES_TUONG_DOI ) . '<br>' . "\n";
 
-// thư mục lưu trữ cache
-defined('EB_THEME_CACHE') || define('EB_THEME_CACHE', EB_THEME_CONTENT . 'uploads/ebcache/_/');
+// thư mục lưu trữ cache -> EB_THEME_CACHE (ngoài ABSPATH) và EB_THEME_PUBLIC_CACHE (trong uploads)
+include_once EB_THEME_PLUGIN_INDEX . 'ebcache_global.php';
 // echo EB_THEME_CACHE . '<br>';
 
 // Định dang riêng cho post type blog
@@ -236,6 +236,27 @@ if ($__cf_row['cf_sys_email'] == 'smtp' || $__cf_row['cf_sys_email'] == 'pepipos
     // v2
     add_filter('phpmailer_init', 'EBE_configure_smtp');
 }
+
+// tài khoản khách hàng được tạo tự động khi đặt hàng ở phiên bản cũ dùng chung mật khẩu công khai -> vô hiệu hóa mật khẩu đó khi có người dùng
+function WGR_block_default_customer_password($user, $password)
+{
+    global $arr_private_info_setting;
+
+    if (
+        $user instanceof WP_User
+        && $password === $arr_private_info_setting['site_upper']
+        && !user_can($user, 'delete_posts')
+        && wp_check_password($password, $user->user_pass, $user->ID)
+    ) {
+        wp_set_password(wp_generate_password(24, true, false), $user->ID);
+
+        return new WP_Error('incorrect_password', 'Mật khẩu của tài khoản này đã bị vô hiệu hóa vì lý do bảo mật. Vui lòng sử dụng chức năng quên mật khẩu để đặt lại.');
+    }
+
+    return $user;
+}
+add_filter('wp_authenticate_user', 'WGR_block_default_customer_password', 10, 2);
+
 
 // Thiết lập gửi EMail với định dạng HTML
 // https://developer.wordpress.org/reference/hooks/wp_mail_content_type/

@@ -32,6 +32,21 @@ $module_name = trim($_GET['set_module']);
 $module_name = str_replace('eb-', '', $module_name);
 $module_name = str_replace('-', '_', $module_name);
 //echo $module_name . '<br>';
+if (!preg_match('/^[a-zA-Z0-9_]+$/', $module_name)) {
+	_eb_alert('Module not found (process)');
+}
+
+// các module trong thư mục echbay/func dành cho khách, còn lại là chức năng quản trị
+$arr_guest_process_module = array(
+	'booking',
+	'contact',
+	'login',
+	'register',
+	'quick_register',
+	'fogotpassword',
+	'profile',
+	'password',
+);
 
 
 
@@ -56,6 +71,10 @@ else if (is_file($submit_guest_file)) {
 }
 // dành cho admin
 else if (is_file($submit_admin_file)) {
+	if (!in_array($module_name, $arr_guest_process_module) && !current_user_can('delete_posts')) {
+		_eb_alert('Permission ERROR!');
+	}
+
 	include_once $submit_admin_file;
 }
 // nếu không module nào được tìm thấy -> lỗi

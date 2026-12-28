@@ -11,7 +11,7 @@ $hd_id = (int)$_GET['id'];
 
 
 //
-$file_for_sendmail = EB_THEME_CACHE . 'booking_mail/' . $hd_id . '.txt';
+$file_for_sendmail = WGR_booking_mail_file($hd_id);
 //echo $file_for_sendmail . '<br>' . "\n";
 
 

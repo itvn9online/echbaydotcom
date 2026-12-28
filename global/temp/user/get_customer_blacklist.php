@@ -2,6 +2,11 @@
 
 
 
+// chỉ admin mới được xem thông tin khách hàng của các đơn khác
+if (!current_user_can('delete_posts')) {
+	die('Permission ERROR!');
+}
+
 //
 //print_r( $_GET );
 

@@ -35,12 +35,12 @@ $using_js_file_name = 'cat-' . $using_js_file_name . '.js';
 
 
 // -> file này nó liên qua tới cả file ebcache.php -> nên có thay đổi thì phải chỉnh cả 2 chỗ
-if (!is_file(EB_THEME_CACHE . $cat_js_file_name) || date_time - filemtime(EB_THEME_CACHE . $cat_js_file_name) > 1800) {
+if (!is_file(EB_THEME_PUBLIC_CACHE . $cat_js_file_name) || date_time - filemtime(EB_THEME_PUBLIC_CACHE . $cat_js_file_name) > 1800) {
     WGR_content_cat_js_cache($cat_js_file_name, $using_js_file_name);
 }
 
 
-echo '<script type="text/javascript" src="' . str_replace(ABSPATH, '', EB_THEME_CACHE) . $using_js_file_name . '?v=' . date('ymd-Hi', date_time) . '" defer></script>';
+echo '<script type="text/javascript" src="' . str_replace(ABSPATH, '', EB_THEME_PUBLIC_CACHE) . $using_js_file_name . '?v=' . date('ymd-Hi', date_time) . '" defer></script>';
 //echo str_replace( ABSPATH, '', EB_THEME_CACHE ) . '<br>' . "\n";
 
 

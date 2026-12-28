@@ -10,6 +10,11 @@ WGR_check_token();
 
 // export thành viên
 if (isset($_GET['members_export'])) {
+    // token ở trên tính được từ tên miền -> dữ liệu khách hàng bắt buộc phải đăng nhập admin
+    if (!current_user_can('delete_posts')) {
+        die('<h1>Permission deny!</h1>');
+    }
+
     if (isset($_GET['json_order_export'])) {
         // include EB_THEME_PLUGIN_INDEX . 'global/eb_export_json_orders.php';
     } else if (isset($_GET['xml_export'])) {

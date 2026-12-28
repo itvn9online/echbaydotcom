@@ -52,30 +52,10 @@ if (mtv_id > 0 || !is_file($__eb_txt_only_conf)) {
      */
 
     // Kiểm tra và tạo thư mục cache nếu chưa có
-    if (!is_dir(EB_THEME_CACHE)) {
-        //echo EB_THEME_CACHE . '<br>' . "\n";
-
-        // tự động tạo thư mục uploads nếu chưa có
-        $dir_wp_uploads = dirname(dirname(EB_THEME_CACHE));
-        //echo $dir_wp_uploads . '<br>' . "\n";
-        if (!is_dir($dir_wp_uploads)) {
-            mkdir($dir_wp_uploads, 0777) or die("ERROR create uploads directory: " . $dir_wp_uploads);
-            // server window ko cần chmod
-            chmod($dir_wp_uploads, 0777) or die('chmod ERROR');
+    foreach ([EB_THEME_CACHE, EB_THEME_PUBLIC_CACHE . 'noclean/'] as $v) {
+        if (!is_dir($v)) {
+            mkdir($v, 0755, true) or die('ERROR create cache directory: ' . $v);
         }
-
-        // tự động tạo thư mục uploads nếu chưa có
-        $dir_wp_uploads = dirname(EB_THEME_CACHE);
-        //echo $dir_wp_uploads . '<br>' . "\n";
-        if (!is_dir($dir_wp_uploads)) {
-            mkdir($dir_wp_uploads, 0777) or die("ERROR create uploads directory: " . $dir_wp_uploads);
-            // server window ko cần chmod
-            chmod($dir_wp_uploads, 0777) or die('chmod ERROR');
-        }
-
-        mkdir(EB_THEME_CACHE, 0777) or die("ERROR create cache directory");
-        // server window ko cần chmod
-        chmod(EB_THEME_CACHE, 0777) or die('chmod ERROR');
     }
 
 
@@ -93,9 +73,6 @@ if (mtv_id > 0 || !is_file($__eb_txt_only_conf)) {
         'echo_now',
         // thư mục mà các file trong này, chỉ bị reset khi hết hạn
         'noclean',
-        // mail khi người dùng đặt hàng thành công sẽ gửi ở trang hoàn tất
-        'booking_mail',
-        'booking_mail_cache',
         'admin_invoice_product',
         'tv_mail',
         'post_meta',

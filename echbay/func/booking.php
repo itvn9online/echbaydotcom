@@ -22,9 +22,13 @@ function ket_thuc_qua_trinh_dat_hang($hd_id, $hd_mahoadon, $m)
 ?>
 	<!-- INFO BOOKING -->
 	<script type="text/javascript">
-		var my_hd_id = '<?php echo $hd_id; ?>',
+		var my_hd_id = '<?php echo (int)$hd_id; ?>',
 			my_hd_mahoadon = '<?php echo $hd_mahoadon; ?>',
+			my_hd_token = '<?php echo WGR_order_view_token($hd_id, $hd_mahoadon); ?>',
 			my_message = '<?php echo $m; ?>';
+
+		// token để trang hoàn tất xác minh đúng người vừa đặt đơn
+		parent.g_func.setc("eb_cookie_order_token", my_hd_token, 0, 7);
 
 		//
 		parent._global_js_eb.cpl_cart(my_hd_id, my_hd_mahoadon, my_message);
@@ -220,7 +224,11 @@ else {
 
 		// giãn cách gửi đơn
 		if (date_time - $lan_gui_don_truoc < 33) {
-			ket_thuc_qua_trinh_dat_hang($strsql->order_id, $strsql->order_sku, 'Cảm ơn bạn, chúng tôi đang tiếp nhận và xử lý đơn hàng của bạn.');
+			// tài khoản được xác định qua email/ số điện thoại do khách nhập -> không được trả về đơn của người khác
+			if (mtv_id > 0 && $tv_id == mtv_id) {
+				ket_thuc_qua_trinh_dat_hang($strsql->order_id, $strsql->order_sku, 'Cảm ơn bạn, chúng tôi đang tiếp nhận và xử lý đơn hàng của bạn.');
+			}
+			_eb_alert('Đơn hàng của bạn đang được xử lý, vui lòng đợi ít phút trước khi gửi đơn tiếp theo.');
 		}
 	}
 }
@@ -550,11 +558,8 @@ $content_for_cache_mail = '<mail_to_admin>' . $mail_to_admin . '</mail_to_admin>
 <message>' . $message . '</message>
 <bcc_email>' . $bcc_email . '</bcc_email>';
 
-_eb_create_file(EB_THEME_CACHE . 'booking_mail/' . $hd_id . '.txt', $content_for_cache_mail);
-
-if (is_dir(EB_THEME_CACHE . 'booking_mail_cache')) {
-	_eb_create_file(EB_THEME_CACHE . 'booking_mail_cache/' . $hd_id . '.txt', $content_for_cache_mail);
-}
+// dòng exit đầu file để nội dung không bị in ra nếu ai đó gọi trực tiếp file qua URL
+_eb_create_file(WGR_booking_mail_file($hd_id), '<?php exit(); ?>' . "\n" . $content_for_cache_mail, '', 0, 0600);
 
 
 //

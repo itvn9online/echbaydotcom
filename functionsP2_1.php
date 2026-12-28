@@ -272,7 +272,8 @@ function WGR_ftp_create_dir($path, $mod = 0755)
 
 function EBE_create_cache_for_ftp()
 {
-    return EB_THEME_CACHE . 'cache_for_ftp.txt';
+    // phải nằm trong ABSPATH để dò được thư mục gốc của tài khoản FTP
+    return EB_THEME_PUBLIC_CACHE . 'cache_for_ftp.txt';
 }
 
 function EBE_check_ftp_account()
@@ -743,8 +744,32 @@ function _eb_create_account_auto($arr = array())
     }
 
 
-    // chưa có -> tạo mới ->  mật khẩu mặc định ;))
-    return wp_create_user($user_name, $arr_private_info_setting['site_upper'], $user_email);
+    // chưa có -> tạo mới -> mật khẩu ngẫu nhiên, khách cần dùng chức năng quên mật khẩu nếu muốn đăng nhập
+    return wp_create_user($user_name, wp_generate_password(24, true, false), $user_email);
+}
+
+// token cho phép xem trang hoàn tất đơn hàng, chỉ server mới tính được nhờ wp_salt
+function WGR_order_view_token($hd_id, $hd_mahoadon)
+{
+    return hash_hmac('sha256', 'order_view|' . (int)$hd_id . '|' . $hd_mahoadon, wp_salt('auth'));
+}
+
+// thư mục lưu email đơn hàng chờ gửi -> dùng chung cho cả mobile và desktop, nằm ngoài ABSPATH cùng với cache
+function WGR_booking_mail_dir()
+{
+    $dir = dirname(EB_THEME_CACHE) . '/booking_mail/';
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
+
+    return $dir;
+}
+
+// file chứa nội dung email đơn hàng đang chờ gửi -> tên file không đoán được, đuôi .php để không bị đọc trực tiếp qua URL
+function WGR_booking_mail_file($hd_id)
+{
+    $hd_id = (int)$hd_id;
+    return WGR_booking_mail_dir() . $hd_id . '-' . substr(hash_hmac('sha256', 'booking_mail|' . $hd_id, wp_salt('auth')), 0, 32) . '.php';
 }
 
 /*

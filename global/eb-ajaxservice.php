@@ -9,6 +9,9 @@ if (!isset($_GET['set_module']) || $_GET['set_module'] == '') {
 
 //
 $action_module = trim($_GET['set_module']);
+if (!preg_match('/^[a-zA-Z0-9_\-]+$/', $action_module)) {
+    die('Module not found!');
+}
 
 
 // kiểm tra file này có trên theme của người dùng không

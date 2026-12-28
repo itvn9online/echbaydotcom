@@ -1,7 +1,5 @@
 <?php
 
-// thư mục ebcache luôn cho vào uploads để đảm bảo lệnh tạo thư mục sẽ luôn được thực thi do permission
-$sub_dir_cache = ['uploads', 'ebcache'];
 $cache_prefix = '_';
 
 //
@@ -39,25 +37,27 @@ if (!function_exists('wp_is_mobile')) {
     //$EB_THEME_CACHE .= 'm/';
     $cache_prefix .= 'm';
 }
-$sub_dir_cache[] = $cache_prefix;
-//print_r($sub_dir_cache);
+// thư mục gốc của wordpress (ABSPATH) -> ebcache.php được nạp từ index.php trước khi wordpress chạy nên chưa có ABSPATH
+$wp_root_dir_cache = dirname(__DIR__, 2);
+
+// cache đặt ở thư mục cha của ABSPATH để không thể truy cập qua URL
+// tách theo từng website vì nhiều website có thể dùng chung thư mục cha
+$root_dir_cache = dirname($wp_root_dir_cache) . '/ebcache_private/' . basename($wp_root_dir_cache) . '-' . substr(md5($wp_root_dir_cache), 0, 8) . '/' . $cache_prefix;
+
+// các file css, js được trình duyệt tải trực tiếp qua URL thì vẫn phải nằm trong uploads
+$public_dir_cache = dirname(__DIR__) . '/uploads/ebcache/' . $cache_prefix;
 
 // tự động tạo thư mục cache nếu chưa có
-$root_dir_cache = dirname(__DIR__);
-foreach ($sub_dir_cache as $v) {
-    $root_dir_cache .= '/' . $v;
-
-    //
-    if (!is_dir($root_dir_cache)) {
-        mkdir($root_dir_cache, 0777);
-        chmod($root_dir_cache, 0777) or die('ERROR chmod cache dir');
-        // echo $root_dir_cache . '<br>' . PHP_EOL;
+foreach ([$root_dir_cache, $public_dir_cache] as $v) {
+    if (!is_dir($v) && !@mkdir($v, 0755, true) && !is_dir($v)) {
+        die('ERROR create cache dir: ' . $v);
     }
 }
 
 // thư mục cache có phân biệt mobile với desktop
 //define('EB_THEME_CACHE', $EB_THEME_CACHE);
 defined('EB_THEME_CACHE') || define('EB_THEME_CACHE', $root_dir_cache . '/');
+defined('EB_THEME_PUBLIC_CACHE') || define('EB_THEME_PUBLIC_CACHE', $public_dir_cache . '/');
 //die(EB_THEME_CACHE);
 //define( 'EB_SUB_THEME_CACHE', str_replace( ABSPATH, '', EB_THEME_CACHE ) );
 //echo EB_SUB_THEME_CACHE . '<br>' . PHP_EOL;

@@ -19,6 +19,9 @@ if ($_SERVER ['REQUEST_METHOD'] == 'POST') {
 
 //
 $module_name = trim( $_GET['set_module'] );
+if ( ! preg_match( '/^[a-zA-Z0-9_\-]+$/', $module_name ) ) {
+	die( 'Module not found!' );
+}
 
 
 

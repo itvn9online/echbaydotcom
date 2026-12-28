@@ -127,7 +127,7 @@ function _eb_add_css_js_file($arr, $file_type = '.css', $include_now = 0, $inclu
         $f_filename .= $file_type;
         //			echo 'Filename: ' . $f_filename . '<br>';
         //
-        $f_save = EB_THEME_CACHE . $f_filename;
+        $f_save = EB_THEME_PUBLIC_CACHE . $f_filename;
         //			echo 'Save: ' . $f_save . '<br>';
         //
         $new_content = '';
@@ -225,7 +225,7 @@ function _eb_add_css_js_file($arr, $file_type = '.css', $include_now = 0, $inclu
         if ($file_type == '.js') {
 
             // tạo nội dung nhúng file css
-            $f_url = str_replace(ABSPATH, '', EB_THEME_CACHE) . $f_filename;
+            $f_url = str_replace(ABSPATH, '', EB_THEME_PUBLIC_CACHE) . $f_filename;
             //				echo 'URL: ' . $f_url . '<br>';
 
             /*
@@ -745,7 +745,7 @@ function _eb_add_compiler_v2_css($arr, $css_inline = 1)
         $file_show = 'zss-' . $file_show . '-' . $current_server_minute . '.css';
 
 
-        $file_save = EB_THEME_CACHE . 'noclean/' . $file_cache;
+        $file_save = EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_cache;
         //		echo $file_save . "\n";
         // nếu chưa -> tạo file cache
         //		if ( ! is_file( $file_save ) ) {
@@ -769,9 +769,9 @@ function _eb_add_compiler_v2_css($arr, $css_inline = 1)
             _eb_create_file($file_save, create_cache_infor_by($full_file_name) . $cache_content);
 
             // chưa có file phụ -> tạo luôn file phụ
-            if (!is_file(EB_THEME_CACHE . 'noclean/' . $file_show)) {
-                if (copy($file_save, EB_THEME_CACHE . 'noclean/' . $file_show)) {
-                    chmod(EB_THEME_CACHE . 'noclean/' . $file_show, 0777);
+            if (!is_file(EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show)) {
+                if (copy($file_save, EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show)) {
+                    chmod(EB_THEME_PUBLIC_CACHE . 'noclean/' . $file_show, 0777);
                 }
             }
 
@@ -780,7 +780,7 @@ function _eb_add_compiler_v2_css($arr, $css_inline = 1)
         }
 
         // -> done
-        echo '<!-- ' . $file_cache . ' --><link rel="stylesheet" href="' . str_replace(ABSPATH, '', EB_THEME_CACHE) . 'noclean/' . $file_show . '?v=' . web_version . '" type="text/css" media="all" />';
+        echo '<!-- ' . $file_cache . ' --><link rel="stylesheet" href="' . str_replace(ABSPATH, '', EB_THEME_PUBLIC_CACHE) . 'noclean/' . $file_show . '?v=' . web_version . '" type="text/css" media="all" />';
 
         //
         return true;
@@ -858,7 +858,7 @@ function _eb_add_compiler_link_css($arr)
             $file_cache = $file_name . $file_time . '.css';
             //				echo $file_cache . '<br>' . "\n";
             // nơi lưu file cache
-            $file_save = EB_THEME_CACHE . $file_cache;
+            $file_save = EB_THEME_PUBLIC_CACHE . $file_cache;
             //				echo $file_save . '<br>' . "\n";
             // nếu chưa -> tạo file cache
             if (!is_file($file_save)) {
@@ -877,7 +877,7 @@ function _eb_add_compiler_link_css($arr)
             //
             //			$file_link = $__cf_row['cf_dns_prefetch'] . EB_DIR_CONTENT . '/uploads/ebcache/' . $file_cache;
             //			$file_link = web_link . EB_DIR_CONTENT . '/uploads/ebcache/' . $file_cache;
-            $file_link = str_replace(ABSPATH, '', EB_THEME_CACHE) . $file_cache;
+            $file_link = str_replace(ABSPATH, '', EB_THEME_PUBLIC_CACHE) . $file_cache;
 
             // -> done
             echo '<link rel="stylesheet" href="' . $file_link . '" type="text/css" media="all" />' . "\n";
